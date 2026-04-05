@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تذكار — لوحات مغناطيسية فريدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --dark: #1a1510;
+      --brown: #6b4c2a;
+      --brown-light: #9a7248;
+      --gold: #c9a84c;
+      --gold-light: #e8cc7a;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    body.en { font-family: 'Lato', sans-serif; }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1000; opacity: 0.6;
+    }
+
+    /* LANG SWITCHER */
+    .lang-switcher {
+      display: flex; align-items: center; gap: 0.3rem;
+      background: rgba(107,76,42,0.1);
+      border: 1px solid rgba(107,76,42,0.2);
+      border-radius: 100px; padding: 0.25rem;
+    }
+    .lang-btn {
+      background: none; border: none;
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      color: var(--brown-light); transition: all 0.25s;
+    }
+    .lang-btn.active { background: var(--brown); color: var(--cream); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(107,76,42,0.12);
+    }
+    .nav-logo {
+      font-size: 1.8rem; font-weight: 700; color: var(--brown);
+    }
+    .ar .nav-logo { font-family: 'Amiri', serif; }
+    .en .nav-logo { font-family: 'Playfair Display', serif; font-style: italic; }
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--brown-light);
+      font-size: 0.92rem; font-weight: 500; transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px;
+      width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s;
+    }
+    html[dir="rtl"] .nav-links a::after { right: 0; }
+    html[dir="ltr"] .nav-links a::after { left: 0; }
+    .nav-links a:hover { color: var(--brown); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 8rem 5rem 4rem; gap: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { animation: fadeUp 1s ease both; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--brown); padding: 0.4rem 1rem;
+      border-radius: 100px; font-size: 0.85rem; font-weight: 500; margin-bottom: 1.5rem;
+    }
+    .hero-tag::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)}
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 700;
+      line-height: 1.25; color: var(--dark); margin-bottom: 1.2rem;
+    }
+    .ar .hero h1 { font-family: 'Amiri', serif; }
+    .en .hero h1 { font-family: 'Playfair Display', serif; }
+    .hero h1 span { color: var(--brown); font-style: italic; position: relative; }
+    .hero h1 span::after {
+      content: ''; position: absolute; bottom: 2px; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+    }
+    .hero-desc {
+      font-size: 1.08rem; line-height: 1.9; color: #5a4a38;
+      margin-bottom: 2.5rem; max-width: 480px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: var(--brown); color: var(--cream);
+      padding: 0.9rem 2.2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: all 0.3s; box-shadow: 0 4px 20px rgba(107,76,42,0.3);
+    }
+    .hero-cta:hover {
+      background: var(--dark); transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(107,76,42,0.4);
+    }
+
+    /* PRODUCT MOCKUP */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .product-mockup { position: relative; width: 360px; height: 420px; }
+    .wood-board {
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 20px),
+        linear-gradient(175deg,#c49a6c 0%,#8B6340 30%,#6b4226 60%,#8B6340 80%,#c49a6c 100%);
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .photo-frame {
+      position: absolute; top:30px; right:25px; bottom:30px; left:25px;
+      border-radius: 6px; overflow: hidden;
+      background: linear-gradient(135deg,#e8d5b7 0%,#d4b896 30%,#c9a97a 60%,#b8946a 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .silhouette { width:160px; height:260px; }
+    .silhouette svg { width:100%; height:100%; opacity:.5; }
+    .epoxy-layer {
+      position: absolute; inset: 0; border-radius: 12px;
+      background: linear-gradient(135deg,rgba(255,255,255,.25) 0%,rgba(180,220,240,.15) 30%,rgba(255,255,255,.05) 50%,rgba(180,220,240,.2) 70%,rgba(255,255,255,.3) 100%);
+    }
+    .epoxy-shine {
+      position: absolute; top:-10px; right:20px;
+      width:40px; height:140px;
+      background: linear-gradient(180deg,rgba(255,255,255,.6) 0%,transparent 100%);
+      border-radius:50%; transform:rotate(-15deg); filter:blur(6px);
+    }
+    .badge-epoxy,.badge-wood {
+      position:absolute; padding:.8rem 1.2rem;
+      border-radius:12px; font-size:.82rem; font-weight:700;
+      box-shadow:0 8px 25px rgba(0,0,0,.25);
+      animation:float 3s ease-in-out infinite;
+    }
+    .badge-epoxy {
+      bottom:-20px; left:-30px;
+      background:var(--dark); color:var(--gold-light);
+    }
+    .badge-wood {
+      top:-20px; right:-30px;
+      background:var(--gold); color:var(--dark);
+      animation-delay:1.5s;
+      box-shadow:0 8px 25px rgba(201,168,76,.4);
+    }
+    @keyframes float {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+    }
+
+    /* DIVIDER */
+    .divider {
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      margin:0 4rem; opacity:.4;
+    }
+
+    /* SECTION COMMON */
+    .section { padding:6rem 5rem; }
+    .section-label {
+      font-size:.78rem; font-weight:700; letter-spacing:.15em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:.8rem;
+    }
+    .section-title {
+      font-size:clamp(2rem,3.5vw,3rem); font-weight:700;
+      color:var(--dark); margin-bottom:1rem;
+    }
+    .ar .section-title { font-family:'Amiri',serif; }
+    .en .section-title { font-family:'Playfair Display',serif; }
+    .section-desc {
+      font-size:1.05rem; line-height:1.9; color:#5a4a38;
+      max-width:560px; margin-bottom:3.5rem;
+    }
+
+    /* STEPS */
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .step {
+      background:var(--warm-white);
+      border:1px solid rgba(107,76,42,.1);
+      border-radius:16px; padding:2rem;
+      transition:transform .3s,box-shadow .3s;
+    }
+    .step:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(107,76,42,.12); }
+    .step-num {
+      font-size:3.5rem; font-weight:700;
+      color:rgba(201,168,76,.25); line-height:1; margin-bottom:.8rem;
+    }
+    .ar .step-num { font-family:'Amiri',serif; }
+    .step-icon { font-size:2rem; margin-bottom:1rem; }
+    .step h3 { font-size:1.1rem; font-weight:700; color:var(--brown); margin-bottom:.6rem; }
+    .step p { font-size:.92rem; line-height:1.8; color:#6b5a47; }
+
+    /* FEATURES */
+    .features-section {
+      padding:6rem 5rem;
+      background:var(--dark); color:var(--cream);
+      position:relative; overflow:hidden;
+    }
+    .features-section::before {
+      content:''; position:absolute; top:-150px; left:50%;
+      transform:translateX(-50%);
+      width:800px; height:400px;
+      background:radial-gradient(ellipse,rgba(201,168,76,.1) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .features-section .section-title { color:var(--cream); }
+    .features-section .section-desc { color:rgba(245,240,232,.65); }
+    .features-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    .feature-card {
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(201,168,76,.2);
+      border-radius:16px; padding:2rem;
+      display:flex; gap:1.2rem; align-items:flex-start;
+      transition:all .3s;
+    }
+    .feature-card:hover {
+      background:rgba(201,168,76,.08);
+      border-color:rgba(201,168,76,.4);
+    }
+    html[dir="rtl"] .feature-card:hover { transform:translateX(-4px); }
+    html[dir="ltr"] .feature-card:hover { transform:translateX(4px); }
+    .feature-icon-wrap {
+      width:52px; height:52px; border-radius:12px;
+      background:rgba(201,168,76,.15);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; flex-shrink:0;
+      border:1px solid rgba(201,168,76,.25);
+    }
+    .feature-card h4 { font-size:1.05rem; font-weight:700; color:var(--gold-light); margin-bottom:.4rem; }
+    .feature-card p { font-size:.9rem; line-height:1.75; color:rgba(245,240,232,.6); }
+
+    /* CTA */
+    .cta-section {
+      padding:7rem 5rem; text-align:center;
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#f5f0e8 0%,#ede5d4 100%);
+    }
+    .cta-section::before {
+      content:''; position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:700px; height:400px;
+      background:radial-gradient(ellipse,rgba(201,168,76,.18) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .cta-section .section-title {
+      font-size:clamp(2rem,4vw,3.2rem); max-width:700px; margin:0 auto 1.5rem;
+    }
+    .cta-section .section-desc { max-width:500px; margin:0 auto 2.5rem; text-align:center; }
+    .cta-email-box {
+      display:inline-flex; align-items:center; gap:1.2rem;
+      background:var(--dark); padding:.8rem .8rem .8rem 2rem;
+      border-radius:100px; box-shadow:0 10px 40px rgba(26,21,16,.25);
+    }
+    html[dir="ltr"] .cta-email-box { padding:.8rem 2rem .8rem .8rem; }
+    .cta-email-box span { color:rgba(245,240,232,.8); font-size:.95rem; direction:ltr; }
+    .cta-btn {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:var(--gold); color:var(--dark);
+      padding:.7rem 1.5rem; border-radius:100px;
+      text-decoration:none; font-weight:700; font-size:.9rem; transition:all .3s;
+    }
+    .cta-btn:hover { background:var(--gold-light); transform:scale(1.03); }
+
+    /* FOOTER */
+    footer {
+      background:var(--dark); color:rgba(245,240,232,.5);
+      padding:2rem 5rem; font-size:.9rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .footer-logo { font-size:1.3rem; color:var(--gold-light); }
+    .ar .footer-logo { font-family:'Amiri',serif; }
+    .en .footer-logo { font-family:'Playfair Display',serif; font-style:italic; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}
+    }
+    .animate-on-scroll {
+      opacity:0; transform:translateY(30px);
+      transition:opacity .7s ease,transform .7s ease;
+    }
+    .animate-on-scroll.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem;}
+      .nav-links{display:none;}
+      .hero{grid-template-columns:1fr;padding:7rem 2rem 3rem;text-align:center;}
+      .hero-desc{margin:0 auto 2rem;}
+      .hero-visual{order:-1;}
+      .product-mockup{width:260px;height:300px;}
+      .badge-epoxy,.badge-wood{display:none;}
+      .section,.features-section,.cta-section{padding:4rem 2rem;}
+      .steps{grid-template-columns:1fr;}
+      .features-grid{grid-template-columns:1fr;}
+      footer{flex-direction:column;gap:1rem;padding:2rem;}
+      .cta-email-box{flex-direction:column;border-radius:16px;padding:1.5rem !important;}
+      .divider{margin:0 2rem;}
+    }
+  </style>
+</head>
+<body class="ar" id="body-root">
+
+  <nav>
+    <div class="nav-logo" id="nav-logo">تذكار</div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#how" id="nav1">كيف يعمل</a></li>
+        <li><a href="#features" id="nav2">المميزات</a></li>
+        <li><a href="#contact" id="nav3">تواصل معنا</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ar')" id="btn-ar">العربية</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">English</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-tag" id="hero-tag">صُنع بالحب والإيبوكسي ✨</div>
+      <h1 id="hero-h1">ذكرياتك<br/><span>خالدة للأبد</span></h1>
+      <p class="hero-desc" id="hero-desc">لوحات خشبية مغناطيسية مصنوعة يدوياً، تحمل صورك المفضلة محمية بطبقة إيبوكسي شفافة تُبقيها جميلة وآمنة لعقود.</p>
+      <a href="mailto:m.mohsen.g3@gmail.com?subject=طلب لوحة تذكار" class="hero-cta" id="hero-cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span id="hero-cta-text">اطلب لوحتك الآن</span>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="product-mockup">
+        <div class="wood-board"></div>
+        <div class="photo-frame">
+          <div class="silhouette">
+            <svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="45" r="32" fill="rgba(107,76,42,0.4)"/>
+              <ellipse cx="80" cy="155" rx="45" ry="70" fill="rgba(107,76,42,0.35)"/>
+              <path d="M35 120 Q15 140 20 180" stroke="rgba(107,76,42,0.35)" stroke-width="22" stroke-linecap="round" fill="none"/>
+              <path d="M125 120 Q145 140 140 180" stroke="rgba(107,76,42,0.35)" stroke-width="22" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="epoxy-layer"><div class="epoxy-shine"></div></div>
+        <div class="badge-epoxy" id="badge-epoxy">🧪 إيبوكسي شفاف</div>
+        <div class="badge-wood" id="badge-wood">🪵 خشب طبيعي</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="how">
+    <div class="animate-on-scroll">
+      <div class="section-label" id="how-label">كيف يعمل</div>
+      <h2 class="section-title" id="how-title">ثلاث خطوات بسيطة</h2>
+      <p class="section-desc" id="how-desc">من صورتك إلى لوحة فنية تُزيّن جدارك — العملية كلها بسيطة وسريعة.</p>
+    </div>
+    <div class="steps">
+      <div class="step animate-on-scroll" style="transition-delay:.1s">
+        <div class="step-num" id="s1n">١</div>
+        <div class="step-icon">📷</div>
+        <h3 id="s1t">أرسل صورتك</h3>
+        <p id="s1d">راسلنا على الإيميل وأرسل الصورة التي تريد طباعتها — أي صورة عائلية، شخصية، أو ذكرى غالية.</p>
+      </div>
+      <div class="step animate-on-scroll" style="transition-delay:.2s">
+        <div class="step-num" id="s2n">٢</div>
+        <div class="step-icon">🖨️</div>
+        <h3 id="s2t">نطبع ونُثبّت</h3>
+        <p id="s2d">نطبع صورتك بدقة عالية ونثبتها على لوح خشبي مغناطيسي مصنوع يدوياً بعناية واتقان.</p>
+      </div>
+      <div class="step animate-on-scroll" style="transition-delay:.3s">
+        <div class="step-num" id="s3n">٣</div>
+        <div class="step-icon">✨</div>
+        <h3 id="s3t">الإيبوكسي يحميها</h3>
+        <p id="s3d">نغطيها بطبقة إيبوكسي شفافة تمنح الصورة لمعة استثنائية وتحميها من الرطوبة والخدش لسنوات.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="features-section" id="features">
+    <div class="animate-on-scroll">
+      <div class="section-label" id="fl">لماذا تذكار</div>
+      <h2 class="section-title" id="ft">مميزات تجعلها استثماراً للعمر</h2>
+      <p class="section-desc" id="fd">كل لوحة تُصنع بيدين لا بآلات — لأن الذكريات الحقيقية تستحق اهتماماً حقيقياً.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll" style="transition-delay:.1s">
+        <div class="feature-icon-wrap">🛡️</div>
+        <div><h4 id="f1t">حماية طويلة الأمد</h4><p id="f1d">طبقة الإيبوكسي تحمي الصورة من الغبار والرطوبة والأشعة فوق البنفسجية لعقود.</p></div>
+      </div>
+      <div class="feature-card animate-on-scroll" style="transition-delay:.15s">
+        <div class="feature-icon-wrap">🧲</div>
+        <div><h4 id="f2t">مغناطيسية عملية</h4><p id="f2d">يمكنك تثبيتها على أي سطح مغناطيسي — ثلاجة، لوح معدني، أو إطار مخصص.</p></div>
+      </div>
+      <div class="feature-card animate-on-scroll" style="transition-delay:.2s">
+        <div class="feature-icon-wrap">🪵</div>
+        <div><h4 id="f3t">خشب طبيعي أصيل</h4><p id="f3d">نستخدم ألواح خشبية طبيعية تُضفي دفئاً وأناقة لا تضاهيها أي مادة أخرى.</p></div>
+      </div>
+      <div class="feature-card animate-on-scroll" style="transition-delay:.25s">
+        <div class="feature-icon-wrap">🎁</div>
+        <div><h4 id="f4t">هدية لا تُنسى</h4><p id="f4d">مثالية للمناسبات — أعياد الميلاد، الأعراس، التخرج، أو كهدية للعائلة والأحباء.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contact">
+    <div class="animate-on-scroll">
+      <div class="section-label" id="cl">تواصل معنا</div>
+      <h2 class="section-title" id="ct">جاهز تخلّد ذكراك؟</h2>
+      <p class="section-desc" id="cd">أرسل لنا صورتك على الإيميل وسنتواصل معك في أقرب وقت لمناقشة التفاصيل والمقاسات.</p>
+      <div class="cta-email-box">
+        <span>m.mohsen.g3@gmail.com</span>
+        <a href="mailto:m.mohsen.g3@gmail.com?subject=طلب لوحة تذكار" class="cta-btn" id="cta-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span id="cb">راسلنا الآن</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo" id="flogo">تذكار</div>
+    <div id="fcopy">© 2025 تذكار — جميع الحقوق محفوظة</div>
+    <div id="fmade">صُنع بالحب 🪵✨</div>
+  </footer>
+
+  <script>
+    const T = {
+      ar: {
+        dir:'rtl', bodyClass:'ar', title:'تذكار — لوحات مغناطيسية فريدة',
+        logo:'تذكار', nav:['كيف يعمل','المميزات','تواصل معنا'],
+        tag:'صُنع بالحب والإيبوكسي ✨',
+        h1main:'ذكرياتك', h1span:'خالدة للأبد',
+        desc:'لوحات خشبية مغناطيسية مصنوعة يدوياً، تحمل صورك المفضلة محمية بطبقة إيبوكسي شفافة تُبقيها جميلة وآمنة لعقود.',
+        cta:'اطلب لوحتك الآن', sub:'طلب لوحة تذكار', body:'السلام عليكم، أريد الاستفسار عن لوحة تذكار...',
+        be:'🧪 إيبوكسي شفاف', bw:'🪵 خشب طبيعي',
+        howL:'كيف يعمل', howT:'ثلاث خطوات بسيطة', howD:'من صورتك إلى لوحة فنية تُزيّن جدارك — العملية كلها بسيطة وسريعة.',
+        s1n:'١', s1t:'أرسل صورتك', s1d:'راسلنا على الإيميل وأرسل الصورة التي تريد طباعتها — أي صورة عائلية، شخصية، أو ذكرى غالية.',
+        s2n:'٢', s2t:'نطبع ونُثبّت', s2d:'نطبع صورتك بدقة عالية ونثبتها على لوح خشبي مغناطيسي مصنوع يدوياً بعناية واتقان.',
+        s3n:'٣', s3t:'الإيبوكسي يحميها', s3d:'نغطيها بطبقة إيبوكسي شفافة تمنح الصورة لمعة استثنائية وتحميها من الرطوبة والخدش لسنوات.',
+        fl:'لماذا تذكار', ft:'مميزات تجعلها استثماراً للعمر', fd:'كل لوحة تُصنع بيدين لا بآلات — لأن الذكريات الحقيقية تستحق اهتماماً حقيقياً.',
+        f1t:'حماية طويلة الأمد', f1d:'طبقة الإيبوكسي تحمي الصورة من الغبار والرطوبة والأشعة فوق البنفسجية لعقود.',
+        f2t:'مغناطيسية عملية', f2d:'يمكنك تثبيتها على أي سطح مغناطيسي — ثلاجة، لوح معدني، أو إطار مخصص.',
+        f3t:'خشب طبيعي أصيل', f3d:'نستخدم ألواح خشبية طبيعية تُضفي دفئاً وأناقة لا تضاهيها أي مادة أخرى.',
+        f4t:'هدية لا تُنسى', f4d:'مثالية للمناسبات — أعياد الميلاد، الأعراس، التخرج، أو كهدية للعائلة والأحباء.',
+        cl:'تواصل معنا', ct:'جاهز تخلّد ذكراك؟', cd:'أرسل لنا صورتك على الإيميل وسنتواصل معك في أقرب وقت لمناقشة التفاصيل والمقاسات.',
+        cb:'راسلنا الآن',
+        fcopy:'© 2025 تذكار — جميع الحقوق محفوظة', fmade:'صُنع بالحب 🪵✨'
+      },
+      en: {
+        dir:'ltr', bodyClass:'en', title:'Tezkar — Unique Magnetic Photo Boards',
+        logo:'Tezkar', nav:['How It Works','Features','Contact'],
+        tag:'Crafted with love & epoxy ✨',
+        h1main:'Your memories,', h1span:'preserved forever',
+        desc:'Handcrafted magnetic wooden boards featuring your favourite photos, sealed under a crystal-clear epoxy layer that keeps them beautiful and safe for decades.',
+        cta:'Order Your Board Now', sub:'Tezkar Board Inquiry', body:'Hello, I would like to inquire about a Tezkar board...',
+        be:'🧪 Clear Epoxy', bw:'🪵 Natural Wood',
+        howL:'HOW IT WORKS', howT:'Three Simple Steps', howD:'From your photo to a piece of art on your wall — simple and fast.',
+        s1n:'1', s1t:'Send Your Photo', s1d:'Email us the photo you want printed — a family portrait, a personal shot, or any precious memory.',
+        s2n:'2', s2t:'We Print & Mount', s2d:'We print your photo in high resolution and mount it onto a handcrafted magnetic wooden board.',
+        s3n:'3', s3t:'Epoxy Protects It', s3d:'We coat it with a clear epoxy layer that gives the photo a stunning gloss and protects it from moisture and scratches for years.',
+        fl:'WHY TEZKAR', ft:'Features Worth a Lifetime', fd:'Every board is made by hand, not machines — because real memories deserve real care.',
+        f1t:'Long-Lasting Protection', f1d:'The epoxy layer shields your photo from dust, moisture, and UV rays for decades.',
+        f2t:'Practical Magnetic Back', f2d:'Stick it anywhere magnetic — your fridge, a metal board, or a custom magnetic frame.',
+        f3t:'Genuine Natural Wood', f3d:'We use real wooden boards that add warmth and elegance no other material can match.',
+        f4t:'The Perfect Gift', f4d:'Ideal for any occasion — birthdays, weddings, graduations, or as a gift for loved ones.',
+        cl:'CONTACT US', ct:'Ready to Preserve Your Memory?', cd:'Send us your photo by email and we will get back to you to discuss the details and sizing.',
+        cb:'Email Us Now',
+        fcopy:'© 2025 Tezkar — All rights reserved', fmade:'Made with love 🪵✨'
+      }
+    };
+
+    function setLang(lang) {
+      const t = T[lang];
+      document.getElementById('html-root').setAttribute('lang', t.dir === 'rtl' ? 'ar' : 'en');
+      document.getElementById('html-root').setAttribute('dir', t.dir);
+      document.getElementById('body-root').className = t.bodyClass;
+      document.title = t.title;
+
+      document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const set = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+      const setHTML = (id, val) => { const el = document.getElementById(id); if(el) el.innerHTML = val; };
+      const setHref = (id, sub, body) => {
+        const el = document.getElementById(id);
+        if(el) el.href = `mailto:m.mohsen.g3@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+      };
+
+      set('nav-logo', t.logo); set('flogo', t.logo);
+      ['nav1','nav2','nav3'].forEach((id,i) => set(id, t.nav[i]));
+
+      set('hero-tag', t.tag);
+      setHTML('hero-h1', t.h1main + '<br/><span>' + t.h1span + '</span>');
+      set('hero-desc', t.desc);
+      set('hero-cta-text', t.cta);
+      setHref('hero-cta', t.sub, t.body);
+      set('badge-epoxy', t.be); set('badge-wood', t.bw);
+
+      set('how-label', t.howL); set('how-title', t.howT); set('how-desc', t.howD);
+      set('s1n', t.s1n); set('s1t', t.s1t); set('s1d', t.s1d);
+      set('s2n', t.s2n); set('s2t', t.s2t); set('s2d', t.s2d);
+      set('s3n', t.s3n); set('s3t', t.s3t); set('s3d', t.s3d);
+
+      set('fl', t.fl); set('ft', t.ft); set('fd', t.fd);
+      set('f1t', t.f1t); set('f1d', t.f1d);
+      set('f2t', t.f2t); set('f2d', t.f2d);
+      set('f3t', t.f3t); set('f3d', t.f3d);
+      set('f4t', t.f4t); set('f4d', t.f4d);
+
+      set('cl', t.cl); set('ct', t.ct); set('cd', t.cd);
+      set('cb', t.cb); setHref('cta-btn', t.sub, t.body);
+
+      set('fcopy', t.fcopy); set('fmade', t.fmade);
+    }
+
+    const obs = new IntersectionObserver(entries =>
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); })
+    , { threshold: 0.15 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
